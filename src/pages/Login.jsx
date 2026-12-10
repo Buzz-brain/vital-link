@@ -6,7 +6,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LogIn, Mail, Lock, Loader2, Activity, Stethoscope, UserRound, ShieldCheck, ArrowRight } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
-import GoogleIcon from "@/components/GoogleIcon";
 import { safeReturnTo } from "@/lib/authReturnTo";
 import { useRoleAuth } from "@/lib/RoleAuthContext";
 import { authService } from "@/api/services";
@@ -42,8 +41,6 @@ export default function Login() {
       setLoading(false);
     }
   };
-
-  const handleGoogle = () => base44.auth.loginWithProvider("google", returnTo);
 
   const handleDemo = async (account) => {
     setDemoLoading(account.role);
@@ -112,10 +109,6 @@ export default function Login() {
         <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-border" /></div>
         <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-3 text-muted-foreground">or sign in with email</span></div>
       </div>
-
-      <Button variant="outline" className="mb-6 h-12 w-full text-sm font-medium" onClick={handleGoogle}>
-        <GoogleIcon className="mr-2 h-5 w-5" /> Continue with Google
-      </Button>
 
       {error && <div className="mb-4 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{error}</div>}
 
